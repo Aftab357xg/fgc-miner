@@ -1,0 +1,22 @@
+{
+  "placeholderImages": [
+    {
+      "id": "miner-basic",
+      "description": "Basic Mining Hardware",
+      "imageUrl": "https://picsum.photos/seed/miner1/400/300",
+      "imageHint": "mining server"
+    },
+    {
+      "id": "miner-pro",
+      "description": "Professional Mining Server",
+      "imageUrl": "https://picsum.photos/seed/miner2/400/300",
+      "imageHint": "data center"
+    },
+    {
+      "id": "ton-gold",
+      "description": "TON Gold Coin",
+      "imageUrl": "https://picsum.photos/seed/toncoin/400/300",
+      "imageHint": "gold coin"
+    }
+  ]
+}
