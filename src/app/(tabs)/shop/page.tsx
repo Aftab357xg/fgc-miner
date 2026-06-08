@@ -9,7 +9,6 @@ import Image from "next/image";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { SHOP_ITEMS, FGC_TO_TON_RATE } from "@/lib/constants";
-import placeholderData from '@/app/lib/placeholder-images.json';
 
 export default function ShopPage() {
   const { stats, upgradePower } = useMining();
@@ -48,17 +47,6 @@ export default function ShopPage() {
     return <Zap size={12} className="text-primary" />;
   };
 
-  // Find image from placeholder data or fallback to item.image
-  const getImagePath = (id: string, fallback: string) => {
-    const match = placeholderData.placeholderImages.find(p => p.id === id || p.id === id.replace('_', '-'));
-    return match ? match.imageUrl : fallback;
-  };
-
-  const getImageHint = (id: string) => {
-    const match = placeholderData.placeholderImages.find(p => p.id === id || p.id === id.replace('_', '-'));
-    return match ? match.imageHint : "mining hardware";
-  };
-
   return (
     <div className="p-4 space-y-6 max-w-md mx-auto pb-24">
       <header className="flex justify-between items-center">
@@ -77,20 +65,17 @@ export default function ShopPage() {
           const isBuying = buyingId === item.id;
           const canAfford = stats.tonBalance >= item.cost;
           const tonValue = item.cost * FGC_TO_TON_RATE;
-          const imagePath = getImagePath(item.id, item.image);
-          const imageHint = getImageHint(item.id);
           
           return (
             <Card key={item.id} className="bg-black border-primary/20 overflow-hidden flex flex-col group relative rounded-xl">
               {/* Image Section - Full Width */}
               <div className="relative w-full aspect-[16/10] overflow-hidden bg-secondary/20">
                 <Image 
-                  src={imagePath} 
+                  src={item.image} 
                   alt={item.name} 
                   fill 
                   priority={index === 0}
                   className="object-cover group-hover:scale-105 transition-transform duration-700" 
-                  data-ai-hint={imageHint}
                 />
                 
                 {/* Visual Gradient Overlays */}
