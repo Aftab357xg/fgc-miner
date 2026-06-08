@@ -1,4 +1,3 @@
-
 'use client';
 
 import './globals.css';
@@ -15,10 +14,12 @@ export default function RootLayout({
   const [manifestUrl, setManifestUrl] = useState('');
 
   useEffect(() => {
-    // Dynamically set manifest URL based on the current origin to help with local development
-    // and mobile wallet deep linking which requires an absolute URL.
-    const origin = typeof window !== 'undefined' ? window.location.origin : '';
-    setManifestUrl(`${origin}/tonconnect-manifest.json`);
+    // Dynamically set manifest URL based on the current origin.
+    // This is CRITICAL for mobile deep linking to work correctly.
+    if (typeof window !== 'undefined') {
+      const origin = window.location.origin;
+      setManifestUrl(`${origin}/tonconnect-manifest.json`);
+    }
   }, []);
 
   return (
@@ -29,7 +30,7 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased bg-background text-foreground overflow-hidden h-screen flex flex-col no-scrollbar">
-        {manifestUrl && (
+        {manifestUrl ? (
           <TonConnectUIProvider manifestUrl={manifestUrl}>
             <FirebaseClientProvider>
               <main className="flex-1 relative overflow-y-auto no-scrollbar">
@@ -38,6 +39,10 @@ export default function RootLayout({
               <Toaster />
             </FirebaseClientProvider>
           </TonConnectUIProvider>
+        ) : (
+          <div className="flex items-center justify-center h-screen bg-background">
+            <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+          </div>
         )}
       </body>
     </html>
