@@ -13,9 +13,23 @@
         "tonBalance": { "type": "number", "description": "The user's current FGC balance." },
         "lastUpdateAt": { "type": "number", "description": "Timestamp of the last local state persistence." },
         "dailyWithdrawalTON": { "type": "number", "description": "Total TON withdrawn in the last 24h." },
-        "lastWithdrawalAt": { "type": "number", "description": "Timestamp of the last withdrawal for limit reset." }
+        "lastWithdrawalAt": { "type": "number", "description": "Timestamp of the last withdrawal for limit reset." },
+        "referralCount": { "type": "number", "description": "Total number of users referred." },
+        "referralCommission": { "type": "number", "description": "Total FGC earned from referrals." }
       },
       "required": ["miningPower", "totalMined", "pendingRewards", "lastClaimAt", "tonBalance", "lastUpdateAt"]
+    },
+    "ReferralRecord": {
+      "title": "Referral Record",
+      "description": "Log of a successful referral.",
+      "type": "object",
+      "properties": {
+        "referrerId": { "type": "string" },
+        "referredId": { "type": "string" },
+        "referredName": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referrerId", "referredId", "timestamp"]
     },
     "WithdrawalRecord": {
       "title": "Withdrawal Record",
@@ -56,6 +70,10 @@
     "/mining_stats/{userId}": {
       "schema": "#/backend/entities/UserMiningStats",
       "description": "Core mining statistics for each user."
+    },
+    "/referrals/{referralId}": {
+      "schema": "#/backend/entities/ReferralRecord",
+      "description": "History of user referrals."
     },
     "/withdrawals/{withdrawalId}": {
       "schema": "#/backend/entities/WithdrawalRecord",

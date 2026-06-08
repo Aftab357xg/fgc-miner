@@ -3,19 +3,47 @@
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Users, UserPlus, Copy, Share2, Percent } from "lucide-react";
+import { Users, UserPlus, Copy, Share2, Percent, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useUser, useFirestore, useCollection } from "@/firebase";
+import { collection, query, where, orderBy } from "firebase/firestore";
+import { useMemo } from "react";
+import { useMining } from "@/hooks/use-mining";
+
+type ReferralRecord = {
+  id: string;
+  referredId: string;
+  referredName: string;
+  timestamp: any;
+};
 
 export default function TeamPage() {
   const { toast } = useToast();
+  const { user } = useUser();
+  const firestore = useFirestore();
+  const { stats } = useMining();
+
+  const referralQuery = useMemo(() => {
+    if (!firestore || !user?.uid) return null;
+    return query(
+      collection(firestore, "referrals"),
+      where("referrerId", "==", user.uid),
+      orderBy("timestamp", "desc")
+    );
+  }, [firestore, user?.uid]);
+
+  const { data: referrals, loading: loadingReferrals } = useCollection<ReferralRecord>(referralQuery);
   
   const handleCopy = () => {
-    navigator.clipboard.writeText("https://t.me/tonforge_bot?start=ref123");
+    const refLink = `https://t.me/tonforge_bot?start=ref${user?.uid}`;
+    navigator.clipboard.writeText(refLink);
     toast({
       title: "Link Copied",
-      description: "Referral link copied to clipboard.",
+      description: "Your unique referral link is ready to share.",
     });
   };
+
+  const referralLink = user?.uid ? `t.me/tonforge_bot?start=ref${user.uid.slice(0, 8)}` : "Loading...";
 
   return (
     <div className="p-4 space-y-6 max-w-md mx-auto">
@@ -31,16 +59,20 @@ export default function TeamPage() {
               <Users size={12} className="text-primary" />
               Total Friends
             </div>
-            <div className="text-2xl font-headline font-bold">12</div>
+            <div className="text-2xl font-headline font-bold">
+              {stats.referralCount || 0}
+            </div>
           </CardContent>
         </Card>
         <Card className="bg-secondary/30 border-primary/10">
           <CardContent className="p-4 space-y-1">
             <div className="flex items-center gap-2 text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
               <Percent size={12} className="text-accent" />
-              Bonus Power
+              Commission
             </div>
-            <div className="text-2xl font-headline font-bold">+2.4 <span className="text-xs text-primary">H/s</span></div>
+            <div className="text-2xl font-headline font-bold">
+              {Math.floor(stats.referralCommission || 0).toLocaleString()} <span className="text-xs text-primary">FGC</span>
+            </div>
           </CardContent>
         </Card>
       </div>
@@ -54,14 +86,14 @@ export default function TeamPage() {
           
           <div className="flex gap-2">
             <div className="flex-1 bg-background/50 border border-primary/20 rounded-lg px-3 py-2 text-sm text-muted-foreground truncate flex items-center">
-              t.me/tonforge_bot?start=ref123
+              {referralLink}
             </div>
             <Button size="icon" variant="outline" onClick={handleCopy} className="border-primary/20">
               <Copy size={18} className="text-primary" />
             </Button>
           </div>
           
-          <Button className="w-full bg-primary text-primary-foreground font-bold h-12 gap-2 uppercase tracking-widest">
+          <Button onClick={handleCopy} className="w-full bg-primary text-primary-foreground font-bold h-12 gap-2 uppercase tracking-widest">
             <Share2 size={18} />
             Share With Friends
           </Button>
@@ -71,23 +103,37 @@ export default function TeamPage() {
       <div className="space-y-4">
         <h2 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Recent Referrals</h2>
         <div className="space-y-2">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="flex items-center justify-between p-3 bg-secondary/20 rounded-xl border border-primary/5">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary text-xs font-bold">
-                  U{i}
-                </div>
-                <div>
-                  <div className="text-sm font-medium">User_{4213 + i}</div>
-                  <div className="text-[10px] text-muted-foreground">Joined 2h ago</div>
-                </div>
-              </div>
-              <div className="text-right">
-                <div className="text-sm font-bold text-primary">+500 FGC</div>
-                <div className="text-[10px] text-muted-foreground">Commission</div>
-              </div>
+          {loadingReferrals ? (
+            <div className="flex justify-center py-8">
+              <Loader2 className="animate-spin text-primary/40" />
             </div>
-          ))}
+          ) : referrals.length > 0 ? (
+            referrals.map((ref) => (
+              <div key={ref.id} className="flex items-center justify-between p-3 bg-secondary/20 rounded-xl border border-primary/5">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary text-xs font-bold uppercase">
+                    {ref.referredName?.slice(0, 2) || "U"}
+                  </div>
+                  <div>
+                    <div className="text-sm font-medium">{ref.referredName || `Miner_${ref.referredId.slice(0, 4)}`}</div>
+                    <div className="text-[10px] text-muted-foreground">
+                      {ref.timestamp?.toDate ? ref.timestamp.toDate().toLocaleDateString() : "Just joined"}
+                    </div>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <div className="text-sm font-bold text-primary">Active</div>
+                  <div className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest">Mining Commission</div>
+                </div>
+              </div>
+            ))
+          ) : (
+            <div className="text-center py-12 bg-secondary/10 rounded-2xl border border-dashed border-primary/5">
+              <Users className="mx-auto text-muted-foreground/20 mb-3" size={32} />
+              <p className="text-sm text-muted-foreground font-medium italic">No referrals yet</p>
+              <p className="text-[10px] text-muted-foreground/60 uppercase tracking-widest mt-1">Invite friends to start earning</p>
+            </div>
+          )}
         </div>
       </div>
     </div>

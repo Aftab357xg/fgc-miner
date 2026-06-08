@@ -15,6 +15,8 @@ export type UserMiningStats = {
   lastUpdateAt: number;
   dailyWithdrawalTON?: number;
   lastWithdrawalAt?: number;
+  referralCount?: number;
+  referralCommission?: number;
 };
 
 export function useMining() {
@@ -59,7 +61,9 @@ export function useMining() {
         tonBalance: 0,
         lastUpdateAt: Date.now(),
         dailyWithdrawalTON: 0,
-        lastWithdrawalAt: 0
+        lastWithdrawalAt: 0,
+        referralCount: 0,
+        referralCommission: 0
       };
       setDoc(statsRef, initial);
       setLocalStats(initial);
@@ -207,7 +211,9 @@ export function useMining() {
       tonBalance: 0,
       lastUpdateAt: Date.now(),
       dailyWithdrawalTON: 0,
-      lastWithdrawalAt: 0
+      lastWithdrawalAt: 0,
+      referralCount: 0,
+      referralCommission: 0
     }, 
     loading, 
     nextClaimTime, 
