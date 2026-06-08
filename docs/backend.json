@@ -10,10 +10,24 @@
         "totalMined": { "type": "number", "description": "Total TON mined since account creation." },
         "pendingRewards": { "type": "number", "description": "Rewards accumulated but not yet claimed." },
         "lastClaimAt": { "type": "number", "description": "Timestamp of the last successful claim." },
-        "tonBalance": { "type": "number", "description": "The user's current TON balance." },
-        "lastUpdateAt": { "type": "number", "description": "Timestamp of the last local state persistence." }
+        "tonBalance": { "type": "number", "description": "The user's current FGC balance." },
+        "lastUpdateAt": { "type": "number", "description": "Timestamp of the last local state persistence." },
+        "dailyWithdrawalTON": { "type": "number", "description": "Total TON withdrawn in the last 24h." },
+        "lastWithdrawalAt": { "type": "number", "description": "Timestamp of the last withdrawal for limit reset." }
       },
       "required": ["miningPower", "totalMined", "pendingRewards", "lastClaimAt", "tonBalance", "lastUpdateAt"]
+    },
+    "WithdrawalRecord": {
+      "title": "Withdrawal Record",
+      "description": "Log of a withdrawal from FGC to TON.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "walletAddress": { "type": "string" },
+        "fgcAmount": { "type": "number" },
+        "tonAmount": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
     },
     "ClaimRecord": {
       "title": "Claim Record",
@@ -42,6 +56,10 @@
     "/mining_stats/{userId}": {
       "schema": "#/backend/entities/UserMiningStats",
       "description": "Core mining statistics for each user."
+    },
+    "/withdrawals/{withdrawalId}": {
+      "schema": "#/backend/entities/WithdrawalRecord",
+      "description": "History of user withdrawals."
     },
     "/claims/{claimId}": {
       "schema": "#/backend/entities/ClaimRecord",
