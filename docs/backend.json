@@ -1,0 +1,55 @@
+
+{
+  "entities": {
+    "UserMiningStats": {
+      "title": "User Mining Stats",
+      "description": "Statistics for a user's mining activity.",
+      "type": "object",
+      "properties": {
+        "miningPower": { "type": "number", "description": "The user's mining power in H/s." },
+        "totalMined": { "type": "number", "description": "Total TON mined since account creation." },
+        "pendingRewards": { "type": "number", "description": "Rewards accumulated but not yet claimed." },
+        "lastClaimAt": { "type": "number", "description": "Timestamp of the last successful claim." },
+        "tonBalance": { "type": "number", "description": "The user's current TON balance." },
+        "lastUpdateAt": { "type": "number", "description": "Timestamp of the last local state persistence." }
+      },
+      "required": ["miningPower", "totalMined", "pendingRewards", "lastClaimAt", "tonBalance", "lastUpdateAt"]
+    },
+    "ClaimRecord": {
+      "title": "Claim Record",
+      "description": "Log of a rewards claim event.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "amount": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    },
+    "DailyReward": {
+      "title": "Daily Reward",
+      "description": "Tracks daily check-in rewards and streaks.",
+      "type": "object",
+      "properties": {
+        "lastDailyAt": { "type": "string", "format": "date-time" },
+        "streak": { "type": "number" }
+      }
+    }
+  },
+  "auth": {
+    "providers": ["google.com"]
+  },
+  "firestore": {
+    "/mining_stats/{userId}": {
+      "schema": "#/backend/entities/UserMiningStats",
+      "description": "Core mining statistics for each user."
+    },
+    "/claims/{claimId}": {
+      "schema": "#/backend/entities/ClaimRecord",
+      "description": "History of claims made by users."
+    },
+    "/daily_rewards/{userId}": {
+      "schema": "#/backend/entities/DailyReward",
+      "description": "Tracks user daily check-ins."
+    }
+  }
+}

@@ -1,15 +1,18 @@
+
 "use client"
 
 import { useMining } from '@/hooks/use-mining';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { Pickaxe, Zap, Coins, Clock } from 'lucide-react';
+import { Zap, Coins, Clock, Loader2 } from 'lucide-react';
 import { AIAdvisor } from '@/components/home/AIAdvisor';
 import { useEffect, useState } from 'react';
+import { useUser } from '@/firebase';
 
 export default function HomePage() {
-  const { stats, nextClaimTime, claim } = useMining();
+  const { user } = useUser();
+  const { stats, nextClaimTime, claim, loading } = useMining();
   const [timeLeft, setTimeLeft] = useState("");
   const [claimProgress, setClaimProgress] = useState(0);
 
@@ -29,12 +32,21 @@ export default function HomePage() {
         
         const total = 4 * 60 * 60 * 1000;
         const elapsed = total - diff;
-        setClaimProgress((elapsed / total) * 100);
+        setClaimProgress(Math.max(0, Math.min(100, (elapsed / total) * 100)));
       }
     }, 1000);
 
     return () => clearInterval(timer);
   }, [nextClaimTime]);
+
+  if (loading && !stats.miningPower) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[80vh] gap-4">
+        <Loader2 className="animate-spin text-primary" size={48} />
+        <p className="text-muted-foreground font-headline uppercase tracking-widest text-xs">Syncing with blockchain...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="p-4 space-y-6 max-w-md mx-auto">
@@ -42,11 +54,11 @@ export default function HomePage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-headline font-bold text-primary tracking-tighter uppercase">TONForge</h1>
-          <p className="text-xs text-muted-foreground">Premium Mining Engine v2.0</p>
+          <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest">Active ID: {user?.uid.slice(0, 8)}...</p>
         </div>
         <div className="bg-primary/10 border border-primary/20 px-3 py-1 rounded-full flex items-center gap-2">
           <Coins size={14} className="text-primary" />
-          <span className="font-headline font-bold text-sm">{stats.tonBalance.toFixed(2)} TON</span>
+          <span className="font-headline font-bold text-sm">{stats.tonBalance.toFixed(4)} TON</span>
         </div>
       </div>
 
@@ -61,7 +73,7 @@ export default function HomePage() {
             Active Power
           </div>
           <div className="text-6xl font-headline font-black text-primary drop-shadow-[0_0_15px_rgba(255,215,0,0.5)]">
-            {stats.miningPower.toFixed(1)}
+            {stats.miningPower.toFixed(0)}
           </div>
           <div className="text-xs text-muted-foreground uppercase font-bold tracking-widest">H/s Generation</div>
         </div>
@@ -74,7 +86,7 @@ export default function HomePage() {
             <div className="space-y-1">
               <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Pending Rewards</span>
               <div className="text-xl font-headline font-bold text-foreground">
-                {stats.pendingRewards.toFixed(6)} <span className="text-xs text-primary font-normal">TON</span>
+                {stats.pendingRewards.toFixed(8)} <span className="text-xs text-primary font-normal">TON</span>
               </div>
             </div>
             <div className="text-right space-y-1">
@@ -88,10 +100,10 @@ export default function HomePage() {
           <Progress value={claimProgress} className="h-2 bg-primary/10" />
           <Button 
             onClick={claim} 
-            disabled={Date.now() < nextClaimTime}
+            disabled={Date.now() < nextClaimTime || stats.pendingRewards <= 0}
             className="w-full bg-primary text-primary-foreground font-black uppercase tracking-widest h-12 shadow-[0_4px_20px_rgba(255,215,0,0.3)] disabled:opacity-50 disabled:bg-muted"
           >
-            {Date.now() < nextClaimTime ? "Mining..." : "Claim Rewards"}
+            {Date.now() < nextClaimTime ? "Mining Engine Active" : "Claim Rewards"}
           </Button>
         </CardContent>
       </Card>
@@ -103,13 +115,16 @@ export default function HomePage() {
         <Card className="bg-secondary/20 border-primary/5">
           <CardContent className="p-4">
             <div className="text-[10px] text-muted-foreground uppercase font-bold mb-1">Total Mined</div>
-            <div className="font-headline font-bold text-lg">{stats.totalMined.toFixed(2)}</div>
+            <div className="font-headline font-bold text-lg">{stats.totalMined.toFixed(4)}</div>
           </CardContent>
         </Card>
         <Card className="bg-secondary/20 border-primary/5">
           <CardContent className="p-4">
-            <div className="text-[10px] text-muted-foreground uppercase font-bold mb-1">Network Rank</div>
-            <div className="font-headline font-bold text-lg">#241</div>
+            <div className="text-[10px] text-muted-foreground uppercase font-bold mb-1">Status</div>
+            <div className="font-headline font-bold text-lg text-emerald-500 flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              ONLINE
+            </div>
           </CardContent>
         </Card>
       </div>
