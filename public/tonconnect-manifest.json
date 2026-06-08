@@ -2,7 +2,7 @@
 {
   "url": "https://tonforge-app.vercel.app",
   "name": "TONForge",
-  "iconUrl": "https://picsum.photos/seed/ton/200/200",
+  "iconUrl": "https://picsum.photos/seed/tonforge/200/200",
   "termsOfServiceUrl": "https://tonforge-app.vercel.app/terms",
   "privacyPolicyUrl": "https://tonforge-app.vercel.app/privacy"
 }
