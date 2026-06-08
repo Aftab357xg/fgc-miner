@@ -4,7 +4,7 @@
 import { useMining } from "@/hooks/use-mining";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Coins, Loader2, Cpu, Thermometer, Zap, Diamond } from "lucide-react";
+import { Coins, Loader2, Cpu, Thermometer, Zap, Diamond, Rocket, ShieldCheck, Brain } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
@@ -36,6 +36,16 @@ export default function ShopPage() {
     }
   };
 
+  const getFeatureIcon = (title: string, index: number) => {
+    const t = title.toLowerCase();
+    if (t.includes('hash') || t.includes('rocket')) return <Rocket size={12} className="text-primary" />;
+    if (t.includes('tech') || t.includes('chip')) return <Cpu size={12} className="text-primary" />;
+    if (t.includes('stable') || t.includes('shield')) return <ShieldCheck size={12} className="text-primary" />;
+    if (t.includes('ai') || t.includes('brain')) return <Brain size={12} className="text-primary" />;
+    if (t.includes('heat') || t.includes('temp')) return <Thermometer size={12} className="text-primary" />;
+    return <Zap size={12} className="text-primary" />;
+  };
+
   return (
     <div className="p-4 space-y-6 max-w-md mx-auto pb-24">
       <header className="flex justify-between items-center">
@@ -64,7 +74,7 @@ export default function ShopPage() {
                   alt={item.name} 
                   fill 
                   className="object-cover group-hover:scale-105 transition-transform duration-700" 
-                  data-ai-hint="mining server"
+                  data-ai-hint="mining hardware"
                 />
                 
                 {/* Visual Gradient Overlays */}
@@ -72,7 +82,7 @@ export default function ShopPage() {
                 <div className="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent" />
                 
                 {/* Performance Badge */}
-                <div className="absolute top-4 right-4 bg-primary text-black font-black uppercase text-[10px] px-3 py-1 rounded-md shadow-[0_0_20px_rgba(255,215,0,0.3)] border border-primary/50">
+                <div className="absolute top-4 right-4 bg-primary text-black font-black uppercase text-[10px] px-3 py-1 rounded-md shadow-[0_0_20px_rgba(255,215,0,0.5)] border border-primary/50">
                   +{item.boost} H/S
                 </div>
 
@@ -92,11 +102,11 @@ export default function ShopPage() {
                       {item.description}
                     </p>
 
-                    <div className="space-y-2 pt-1">
+                    <div className="grid grid-cols-1 gap-2 pt-1">
                       {item.features?.map((feature, idx) => (
                         <div key={idx} className="flex items-center gap-3">
-                          <div className="p-1 rounded-full bg-primary/20 border border-primary/30">
-                            {idx === 0 ? <Thermometer size={10} className="text-primary" /> : <Zap size={10} className="text-primary" />}
+                          <div className="p-1 rounded-full bg-primary/20 border border-primary/30 flex-shrink-0">
+                            {getFeatureIcon(feature.title, idx)}
                           </div>
                           <div className="text-[10px]">
                             <span className="font-bold text-white block uppercase leading-none">{feature.title}</span>
@@ -114,14 +124,14 @@ export default function ShopPage() {
                 <Button 
                   onClick={() => handlePurchase(item.id, item.cost, item.boost)}
                   disabled={isBuying || !canAfford}
-                  className="w-full bg-primary hover:bg-primary/90 text-black font-black uppercase tracking-widest h-14 rounded-none gap-3 shadow-[0_-10px_30px_rgba(255,215,0,0.1)] transition-all"
+                  className="w-full bg-primary hover:bg-primary/90 text-black font-black uppercase tracking-widest h-14 rounded-none gap-3 shadow-[0_-10px_30px_rgba(255,215,0,0.2)] transition-all"
                 >
                   {isBuying ? (
                     <Loader2 className="animate-spin" />
                   ) : (
                     <>
                       <Diamond size={18} className="fill-black" />
-                      UPGRADE FOR {tonValue.toFixed(1)} TON
+                      UPGRADE FOR {tonValue % 1 === 0 ? tonValue.toFixed(0) : tonValue.toFixed(1)} TON
                     </>
                   )}
                 </Button>

@@ -38,13 +38,15 @@ export const SHOP_ITEMS = [
   { 
     id: 'quantum_x', 
     name: 'Quantum Miner X', 
-    description: 'Ultimate quantum-powered hardware stack for the most elite mining forges.', 
-    cost: 2500000, 
+    description: 'Next generation mining technology for extreme performance and unmatched power.', 
+    cost: 2000000, // Matches "2 TON" in image
     boost: 1000, 
     image: '/images/quantum-miner-x.png',
     features: [
-      { title: 'Quantum Flux', desc: 'Instantaneous processing' },
-      { title: 'Elite Status', desc: 'Priority block verification' }
+      { title: 'Extreme Hash Power', desc: 'Unleash maximum hash rate with quantum-level efficiency.' },
+      { title: 'Next Gen Technology', desc: 'Advanced architecture for the future of mining.' },
+      { title: '24/7 Stable Mining', desc: 'Built for continuous operation with ultimate stability.' },
+      { title: 'AI Optimized', desc: 'Smart performance tuning for higher mining yield.' }
     ]
   },
 ];
