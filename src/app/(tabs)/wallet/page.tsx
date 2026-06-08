@@ -23,12 +23,10 @@ export default function WalletPage() {
     setLoading(true);
     setError(null);
     try {
-      // Fetching from TONCenter public API
       const response = await fetch(`https://toncenter.com/api/v2/getAddressInformation?address=${address}`);
       const data = await response.json();
       
       if (data.ok) {
-        // Balance is in nanotons (10^9)
         const nanoBalance = parseInt(data.result.balance);
         setBalance((nanoBalance / 1000000000).toFixed(4));
       } else {
@@ -36,7 +34,7 @@ export default function WalletPage() {
       }
     } catch (err) {
       console.error("Failed to fetch balance:", err);
-      setError("Sync failed. Using cached data.");
+      setError("Sync failed. Check connection.");
     } finally {
       setLoading(false);
     }
@@ -56,13 +54,14 @@ export default function WalletPage() {
       if (wallet) {
         await tonConnectUI.disconnect();
       } else {
+        // Force the modal to open. On mobile, this will trigger deep links correctly.
         await tonConnectUI.openModal();
       }
     } catch (err) {
       console.error("Connection error:", err);
       toast({
         title: "Connection Error",
-        description: "Failed to open TON Connect modal.",
+        description: "Could not initiate wallet connection.",
         variant: "destructive"
       });
     }
@@ -97,7 +96,7 @@ export default function WalletPage() {
               Connect Wallet
             </Button>
             <div className="pt-2">
-              <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">Standard TON Connect 2.0</p>
+              <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">Safe & Secure Connection</p>
             </div>
           </CardContent>
         </Card>
@@ -134,13 +133,6 @@ export default function WalletPage() {
             </button>
           </div>
           
-          {error && (
-            <div className="flex items-center gap-2 text-[10px] font-bold text-primary-foreground/90 bg-black/10 px-2 py-1 rounded">
-              <AlertCircle size={12} />
-              {error}
-            </div>
-          )}
-          
           <div className="flex gap-4">
             <Button className="flex-1 bg-primary-foreground text-primary font-black h-12 gap-2 rounded-xl uppercase tracking-wider">
               <ArrowUpRight size={20} />
@@ -157,7 +149,7 @@ export default function WalletPage() {
       <Card className="bg-secondary/20 border-primary/10">
         <CardHeader className="pb-2">
           <CardTitle className="text-[10px] font-black uppercase tracking-widest text-muted-foreground flex items-center justify-between">
-            Active Connection
+            Connection Info
             <span className="text-emerald-500 flex items-center gap-1 font-bold">
               <ShieldCheck size={12} />
               VERIFIED
@@ -195,6 +187,12 @@ export default function WalletPage() {
           </div>
         </CardContent>
       </Card>
+      {error && (
+        <div className="flex items-center gap-2 text-xs font-bold text-destructive bg-destructive/10 p-3 rounded-lg border border-destructive/20">
+          <AlertCircle size={14} />
+          {error}
+        </div>
+      )}
     </div>
   );
 }

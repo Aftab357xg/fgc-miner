@@ -19,6 +19,7 @@ export default function RootLayout({
     // deep links work across local, preview, and production environments.
     if (typeof window !== 'undefined') {
       const origin = window.location.origin;
+      // Ensure the manifest URL is absolute and correct for the current environment
       setManifestUrl(`${origin}/tonconnect-manifest.json`);
     }
   }, []);
@@ -29,6 +30,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
       </head>
       <body className="font-body antialiased bg-background text-foreground overflow-hidden h-screen flex flex-col no-scrollbar">
         {manifestUrl ? (
