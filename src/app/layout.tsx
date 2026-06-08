@@ -16,9 +16,10 @@ export default function RootLayout({
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const origin = window.location.origin;
-      // Using a relative path for the manifest to ensure compatibility across environments
-      const url = `${origin}/tonconnect-manifest.json`;
-      console.log('TON Connect Manifest URL:', url);
+      // Add a timestamp as a query parameter for cache busting in Telegram Mini App
+      const version = Date.now();
+      const url = `${origin}/tonconnect-manifest.json?v=${version}`;
+      console.log('TON Connect Manifest URL (Cache Busted):', url);
       setManifestUrl(url);
     }
   }, []);
@@ -30,6 +31,11 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+        
+        {/* Cache-busting meta tags for Telegram Mini App */}
+        <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+        <meta http-equiv="Pragma" content="no-cache" />
+        <meta http-equiv="Expires" content="0" />
       </head>
       <body className="font-body antialiased bg-background text-foreground overflow-hidden h-screen flex flex-col no-scrollbar">
         {manifestUrl ? (
