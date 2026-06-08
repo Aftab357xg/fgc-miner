@@ -13,9 +13,9 @@ export const SHOP_ITEMS = [
     name: 'Cooling Unit V1', 
     description: 'Stabilize your hardware to prevent thermal throttling and keep your mining stable.', 
     cost: 100000, // 0.1 TON
-    dailyReward: 500, 
+    dailyReward: 1000, 
     image: '/images/cooling-unit.png',
-    boost: 500 / 24, // Internal boost calculation
+    boost: 1000 / 24, // Internal boost calculation (hourly)
     features: [
       { title: 'Better Heat Control', desc: 'Maintains optimal temperature' },
       { title: 'Stable Performance', desc: 'Consistent power output' }
@@ -26,9 +26,9 @@ export const SHOP_ITEMS = [
     name: 'Hash Engine PRO', 
     description: 'A professional grade mining engine for high yield and maximum performance.', 
     cost: 500000, // 0.5 TON
-    dailyReward: 2500, 
+    dailyReward: 5000, 
     image: '/images/hash-engine-pro.png',
-    boost: 2500 / 24,
+    boost: 5000 / 24,
     features: [
       { title: 'High Efficiency', desc: 'Optimized for maximum power efficiency.' },
       { title: 'Advanced Chips', desc: 'Latest generation ASIC technology.' },
@@ -40,9 +40,9 @@ export const SHOP_ITEMS = [
     name: 'Quantum Miner X', 
     description: 'Next generation mining technology for extreme performance and unmatched power.', 
     cost: 2000000, // 2.0 TON
-    dailyReward: 10000, 
+    dailyReward: 20000, 
     image: '/images/quantum-miner-x.png',
-    boost: 10000 / 24,
+    boost: 20000 / 24,
     features: [
       { title: 'Extreme Hash Power', desc: 'Unleash maximum hash rate with quantum-level efficiency.' },
       { title: 'Next Gen Technology', desc: 'Advanced architecture for the future of mining.' },

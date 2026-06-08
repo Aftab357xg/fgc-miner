@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { suggestUpgrade, UpgradeAdvisorOutput } from '@/ai/flows/upgrade-advisor-ai';
 import { useToast } from '@/hooks/use-toast';
-import { SHOP_ITEMS } from '@/lib/constants';
+import { SHOP_ITEMS, FGC_TO_TON_RATE } from '@/lib/constants';
 
 export function AIAdvisor({ currentPower, balance }: { currentPower: number, balance: number }) {
   const [loading, setLoading] = useState(false);
@@ -19,11 +19,11 @@ export function AIAdvisor({ currentPower, balance }: { currentPower: number, bal
     try {
       const result = await suggestUpgrade({
         currentMiningOutput: currentPower,
-        tonBalance: balance,
+        tonBalance: balance * FGC_TO_TON_RATE, // Convert user's FGC balance to TON for advisor logic
         availableUpgrades: SHOP_ITEMS.map(item => ({
           id: item.id,
           name: item.name,
-          costTon: item.cost,
+          costTon: item.cost * FGC_TO_TON_RATE, // Convert FGC cost to TON
           miningPowerIncrease: item.boost,
           description: item.description
         }))

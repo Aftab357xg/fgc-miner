@@ -24,7 +24,7 @@ export default function ShopPage() {
       if (success) {
         toast({
           title: "Upgrade Successful!",
-          description: `Daily rewards increased by ${dailyReward} FGC.`,
+          description: `Daily rewards increased by ${dailyReward.toLocaleString()} FGC.`,
         });
       } else {
         toast({
@@ -98,9 +98,9 @@ export default function ShopPage() {
                 <div className="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent" />
                 
                 {/* Daily Reward Badge */}
-                <div className="absolute top-4 right-4 bg-primary text-black font-black uppercase text-[10px] px-3 py-1 rounded-md shadow-[0_0_20px_rgba(255,215,0,0.5)] border border-primary/50 flex flex-col items-center z-20">
-                  <span className="leading-none">Daily Reward</span>
-                  <span className="text-sm">+{item.dailyReward.toLocaleString()} FGC</span>
+                <div className="absolute top-4 right-4 bg-primary text-black font-black uppercase text-[9px] px-3 py-1 rounded-md shadow-[0_0_20px_rgba(255,215,0,0.5)] border border-primary/50 flex flex-col items-center z-20">
+                  <span className="leading-none whitespace-nowrap">Daily Reward</span>
+                  <span className="text-sm">+{item.dailyReward.toLocaleString()} FGC/day</span>
                 </div>
 
                 {/* Content Overlay */}
