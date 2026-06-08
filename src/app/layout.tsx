@@ -1,4 +1,3 @@
-
 'use client';
 
 import './globals.css';
@@ -15,12 +14,12 @@ export default function RootLayout({
   const [manifestUrl, setManifestUrl] = useState<string>('');
 
   useEffect(() => {
-    // Generate the manifest URL based on the current origin to ensure
-    // deep links work across local, preview, and production environments.
     if (typeof window !== 'undefined') {
       const origin = window.location.origin;
-      // Ensure the manifest URL is absolute and correct for the current environment
-      setManifestUrl(`${origin}/tonconnect-manifest.json`);
+      // Using a relative path for the manifest to ensure compatibility across environments
+      const url = `${origin}/tonconnect-manifest.json`;
+      console.log('TON Connect Manifest URL:', url);
+      setManifestUrl(url);
     }
   }, []);
 
@@ -44,7 +43,10 @@ export default function RootLayout({
           </TonConnectUIProvider>
         ) : (
           <div className="flex items-center justify-center h-screen bg-background">
-            <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+            <div className="flex flex-col items-center gap-4">
+              <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+              <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Initializing Forge Network...</p>
+            </div>
           </div>
         )}
       </body>

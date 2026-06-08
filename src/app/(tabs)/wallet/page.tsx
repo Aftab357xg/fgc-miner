@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useState, useEffect, useCallback } from 'react';
@@ -22,13 +21,16 @@ export default function WalletPage() {
     if (!address) return;
     setLoading(true);
     setError(null);
+    console.log(`Fetching balance for address: ${address}`);
     try {
       const response = await fetch(`https://toncenter.com/api/v2/getAddressInformation?address=${address}`);
       const data = await response.json();
       
       if (data.ok) {
         const nanoBalance = parseInt(data.result.balance);
-        setBalance((nanoBalance / 1000000000).toFixed(4));
+        const actualBalance = (nanoBalance / 1000000000).toFixed(4);
+        console.log(`Balance fetched: ${actualBalance} TON`);
+        setBalance(actualBalance);
       } else {
         throw new Error(data.error || "Failed to fetch balance");
       }
@@ -42,6 +44,7 @@ export default function WalletPage() {
 
   useEffect(() => {
     if (userAddress) {
+      console.log(`Wallet connected: ${userAddress}`);
       fetchBalance(userAddress);
     } else {
       setBalance("0.0000");
@@ -52,16 +55,18 @@ export default function WalletPage() {
   const handleConnect = async () => {
     try {
       if (wallet) {
+        console.log("Disconnecting wallet...");
         await tonConnectUI.disconnect();
       } else {
-        // Force the modal to open. On mobile, this will trigger deep links correctly.
+        console.log("Opening TON Connect modal...");
+        // Explicitly open the modal which handles deep links better on Android
         await tonConnectUI.openModal();
       }
     } catch (err) {
-      console.error("Connection error:", err);
+      console.error("Connection flow error:", err);
       toast({
         title: "Connection Error",
-        description: "Could not initiate wallet connection.",
+        description: "Could not initiate wallet connection flow.",
         variant: "destructive"
       });
     }
@@ -96,7 +101,7 @@ export default function WalletPage() {
               Connect Wallet
             </Button>
             <div className="pt-2">
-              <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">Safe & Secure Connection</p>
+              <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">Official TON Connect Flow</p>
             </div>
           </CardContent>
         </Card>
