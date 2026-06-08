@@ -16,10 +16,10 @@ type RewardData = {
 };
 
 const TASKS = [
-  { id: 'daily', type: 'daily', title: 'Daily Check-in', reward: 0.05, icon: Calendar },
-  { id: 'twitter', type: 'social', title: 'Follow on X', reward: 0.10, icon: Twitter },
-  { id: 'telegram', type: 'social', title: 'Join Telegram', reward: 0.10, icon: Send },
-  { id: 'youtube', type: 'social', title: 'Subscribe YouTube', reward: 0.15, icon: Youtube },
+  { id: 'daily', type: 'daily', title: 'Daily Check-in', reward: 500, icon: Calendar },
+  { id: 'twitter', type: 'social', title: 'Follow on X', reward: 500, icon: Twitter },
+  { id: 'telegram', type: 'social', title: 'Join Telegram', reward: 500, icon: Send },
+  { id: 'youtube', type: 'social', title: 'Subscribe YouTube', reward: 500, icon: Youtube },
 ];
 
 export default function TasksPage() {
@@ -33,35 +33,40 @@ export default function TasksPage() {
 
   const statsRef = user?.uid ? doc(firestore!, 'mining_stats', user.uid) : null;
 
-  const handleDailyClaim = async () => {
+  const handleTaskClaim = async (taskId: string, reward: number) => {
     if (!rewardRef || !statsRef) return;
-    setClaiming('daily');
+    setClaiming(taskId);
     
-    const now = new Date();
-    const lastClaim = rewardData?.lastDailyAt?.toDate();
-    const isReady = !lastClaim || (now.getTime() - lastClaim.getTime() > 24 * 60 * 60 * 1000);
+    if (taskId === 'daily') {
+      const now = new Date();
+      const lastClaim = rewardData?.lastDailyAt?.toDate();
+      const isReady = !lastClaim || (now.getTime() - lastClaim.getTime() > 24 * 60 * 60 * 1000);
 
-    if (isReady) {
+      if (!isReady) {
+        toast({
+          title: "Not Ready",
+          description: "Come back tomorrow for your next reward.",
+          variant: "destructive"
+        });
+        setClaiming(null);
+        return;
+      }
+
       await setDoc(rewardRef, {
         lastDailyAt: serverTimestamp(),
         streak: increment(1)
       }, { merge: true });
-      
-      await updateDoc(statsRef, {
-        tonBalance: increment(0.05)
-      });
-
-      toast({
-        title: "Claimed!",
-        description: "0.05 TON added to your balance.",
-      });
-    } else {
-      toast({
-        title: "Not Ready",
-        description: "Come back tomorrow for your next reward.",
-        variant: "destructive"
-      });
     }
+    
+    await updateDoc(statsRef, {
+      tonBalance: increment(reward)
+    });
+
+    toast({
+      title: "Claimed!",
+      description: `${reward} FGC added to your balance.`,
+    });
+    
     setClaiming(null);
   };
 
@@ -69,7 +74,7 @@ export default function TasksPage() {
     <div className="p-4 space-y-6 max-w-md mx-auto">
       <header className="space-y-1">
         <h1 className="text-3xl font-headline font-bold text-primary uppercase tracking-tighter">Forge Tasks</h1>
-        <p className="text-sm text-muted-foreground">Complete tasks to increase your balance.</p>
+        <p className="text-sm text-muted-foreground">Complete tasks to increase your FGC balance.</p>
       </header>
 
       <div className="space-y-4">
@@ -77,7 +82,6 @@ export default function TasksPage() {
         
         {TASKS.map((task) => {
           const Icon = task.icon;
-          const isDaily = task.id === 'daily';
           const isClaiming = claiming === task.id;
 
           return (
@@ -90,25 +94,19 @@ export default function TasksPage() {
                   <div className="space-y-0.5">
                     <h3 className="font-headline font-bold text-sm">{task.title}</h3>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs text-primary font-bold">{task.reward} TON</span>
+                      <span className="text-xs text-primary font-bold">{task.reward} FGC</span>
                     </div>
                   </div>
                 </div>
                 
-                {isDaily ? (
-                  <Button 
-                    size="sm" 
-                    onClick={handleDailyClaim}
-                    disabled={isClaiming}
-                    className="bg-primary text-primary-foreground font-bold h-8 px-4 rounded-lg"
-                  >
-                    {isClaiming ? <Loader2 className="animate-spin w-4 h-4" /> : "Claim"}
-                  </Button>
-                ) : (
-                  <div className="text-muted-foreground">
-                    <ChevronRight size={20} />
-                  </div>
-                )}
+                <Button 
+                  size="sm" 
+                  onClick={() => handleTaskClaim(task.id, task.reward)}
+                  disabled={isClaiming}
+                  className="bg-primary text-primary-foreground font-bold h-8 px-4 rounded-lg"
+                >
+                  {isClaiming ? <Loader2 className="animate-spin w-4 h-4" /> : "Claim"}
+                </Button>
               </CardContent>
             </Card>
           );
@@ -122,7 +120,7 @@ export default function TasksPage() {
           </div>
           <div className="flex-1">
             <h4 className="font-headline font-bold text-sm text-accent-foreground">Loyalty Bonus</h4>
-            <p className="text-xs text-muted-foreground">Check in {rewardData?.streak || 0}/10 days for a massive boost.</p>
+            <p className="text-xs text-muted-foreground">Check in {rewardData?.streak || 0}/10 days for a 500 FGC boost.</p>
           </div>
           <Badge variant="outline" className="border-accent/40 text-accent-foreground">{rewardData?.streak || 0}/10</Badge>
         </CardContent>

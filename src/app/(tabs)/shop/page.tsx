@@ -28,7 +28,7 @@ export default function ShopPage() {
       } else {
         toast({
           title: "Insufficient Balance",
-          description: "You need more TON to purchase this upgrade.",
+          description: "You need more FGC to purchase this upgrade.",
           variant: "destructive"
         });
       }
@@ -46,7 +46,7 @@ export default function ShopPage() {
         </div>
         <div className="bg-primary/10 border border-primary/20 px-3 py-1 rounded-full flex items-center gap-2">
           <Coins size={14} className="text-primary" />
-          <span className="font-headline font-bold text-sm">{stats.tonBalance.toFixed(4)}</span>
+          <span className="font-headline font-bold text-sm">{Math.floor(stats.tonBalance)} FGC</span>
         </div>
       </header>
 
@@ -83,7 +83,7 @@ export default function ShopPage() {
                   disabled={isBuying || !canAfford}
                   className="w-full bg-primary text-primary-foreground font-black uppercase tracking-widest h-12 shadow-[0_4px_15px_rgba(255,215,0,0.2)]"
                 >
-                  {isBuying ? <Loader2 className="animate-spin" /> : `Upgrade for ${item.cost} TON`}
+                  {isBuying ? <Loader2 className="animate-spin" /> : `Upgrade for ${item.cost} FGC`}
                 </Button>
               </CardFooter>
             </Card>

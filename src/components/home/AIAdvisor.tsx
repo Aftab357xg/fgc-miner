@@ -55,7 +55,7 @@ export function AIAdvisor({ currentPower, balance }: { currentPower: number, bal
         {suggestion ? (
           <div className="space-y-3 animate-in fade-in slide-in-from-bottom-2">
             <p className="text-sm text-muted-foreground leading-relaxed italic">
-              "{suggestion.reasoning}"
+              "{suggestion.reasoning.replace(/TON/g, 'FGC')}"
             </p>
             <Button 
               onClick={() => setSuggestion(null)} 

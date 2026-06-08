@@ -1,3 +1,4 @@
+
 "use client"
 
 import { Card, CardContent } from "@/components/ui/card";
@@ -82,7 +83,7 @@ export default function TeamPage() {
                 </div>
               </div>
               <div className="text-right">
-                <div className="text-sm font-bold text-primary">+0.05 TON</div>
+                <div className="text-sm font-bold text-primary">+500 FGC</div>
                 <div className="text-[10px] text-muted-foreground">Commission</div>
               </div>
             </div>

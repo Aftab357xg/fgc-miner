@@ -7,7 +7,7 @@ export const SHOP_ITEMS = [
     id: 'cool_v1', 
     name: 'Cooling Unit V1', 
     description: 'Stabilize your hardware to prevent thermal throttling.', 
-    cost: 0.1, 
+    cost: 1000, 
     boost: 25, 
     image: 'https://picsum.photos/seed/shop1/400/300' 
   },
@@ -15,7 +15,7 @@ export const SHOP_ITEMS = [
     id: 'engine_pro', 
     name: 'Hash Engine PRO', 
     description: 'A professional grade mining engine for high yield.', 
-    cost: 0.5, 
+    cost: 5000, 
     boost: 150, 
     image: 'https://picsum.photos/seed/shop2/400/300' 
   },
@@ -23,7 +23,7 @@ export const SHOP_ITEMS = [
     id: 'server_rack', 
     name: 'Forge Server Rack', 
     description: 'The ultimate mining hardware stack for the forge.', 
-    cost: 2.5, 
+    cost: 25000, 
     boost: 1000, 
     image: 'https://picsum.photos/seed/shop3/400/300' 
   },

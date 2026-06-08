@@ -58,7 +58,7 @@ export default function HomePage() {
         </div>
         <div className="bg-primary/10 border border-primary/20 px-3 py-1 rounded-full flex items-center gap-2">
           <Coins size={14} className="text-primary" />
-          <span className="font-headline font-bold text-sm">{stats.tonBalance.toFixed(4)} TON</span>
+          <span className="font-headline font-bold text-sm">{Math.floor(stats.tonBalance)} FGC</span>
         </div>
       </div>
 
@@ -86,7 +86,7 @@ export default function HomePage() {
             <div className="space-y-1">
               <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Pending Rewards</span>
               <div className="text-xl font-headline font-bold text-foreground">
-                {stats.pendingRewards.toFixed(8)} <span className="text-xs text-primary font-normal">TON</span>
+                {stats.pendingRewards.toFixed(2)} <span className="text-xs text-primary font-normal">FGC</span>
               </div>
             </div>
             <div className="text-right space-y-1">
@@ -115,7 +115,7 @@ export default function HomePage() {
         <Card className="bg-secondary/20 border-primary/5">
           <CardContent className="p-4">
             <div className="text-[10px] text-muted-foreground uppercase font-bold mb-1">Total Mined</div>
-            <div className="font-headline font-bold text-lg">{stats.totalMined.toFixed(4)}</div>
+            <div className="font-headline font-bold text-lg">{Math.floor(stats.totalMined)}</div>
           </CardContent>
         </Card>
         <Card className="bg-secondary/20 border-primary/5">
