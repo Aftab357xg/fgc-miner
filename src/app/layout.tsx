@@ -1,19 +1,20 @@
 
-import type {Metadata} from 'next';
+'use client';
+
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { FirebaseClientProvider } from '@/firebase/client-provider';
-
-export const metadata: Metadata = {
-  title: 'TONForge | Real Mining Platform',
-  description: 'Premium TON mining platform with active hash generation.',
-};
+import { TonConnectUIProvider } from '@tonconnect/ui-react';
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Use a relative path for the manifest during development
+  // In production, this should be the full URL to the manifest
+  const manifestUrl = 'https://tonforge-app.vercel.app/tonconnect-manifest.json';
+
   return (
     <html lang="en" className="dark">
       <head>
@@ -22,12 +23,14 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased bg-background text-foreground overflow-hidden h-screen flex flex-col no-scrollbar">
-        <FirebaseClientProvider>
-          <main className="flex-1 relative overflow-y-auto no-scrollbar">
-            {children}
-          </main>
-          <Toaster />
-        </FirebaseClientProvider>
+        <TonConnectUIProvider manifestUrl={manifestUrl}>
+          <FirebaseClientProvider>
+            <main className="flex-1 relative overflow-y-auto no-scrollbar">
+              {children}
+            </main>
+            <Toaster />
+          </FirebaseClientProvider>
+        </TonConnectUIProvider>
       </body>
     </html>
   );
