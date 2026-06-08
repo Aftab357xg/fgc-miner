@@ -1,7 +1,7 @@
 {
   "url": "https://tonforge-miner.vercel.app",
   "name": "TONForge Miner",
-  "iconUrl": "https://picsum.photos/seed/tonforge/200/200",
+  "iconUrl": "https://picsum.photos/seed/tonforgeicon/512/512",
   "termsOfServiceUrl": "https://tonforge-miner.vercel.app/terms",
   "privacyPolicyUrl": "https://tonforge-miner.vercel.app/privacy"
 }
