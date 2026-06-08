@@ -13,6 +13,7 @@ export type UserMiningStats = {
   lastClaimAt: number;
   tonBalance: number; // This is the FGC balance
   lastUpdateAt: number;
+  displayName?: string;
   dailyWithdrawalTON?: number;
   lastWithdrawalAt?: number;
   referralCount?: number;
@@ -60,6 +61,7 @@ export function useMining() {
         lastClaimAt: 0,
         tonBalance: 0,
         lastUpdateAt: Date.now(),
+        displayName: `Miner_${user.uid.slice(0, 5)}`,
         dailyWithdrawalTON: 0,
         lastWithdrawalAt: 0,
         referralCount: 0,
