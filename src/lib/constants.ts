@@ -39,7 +39,7 @@ export const SHOP_ITEMS = [
     id: 'quantum_x', 
     name: 'Quantum Miner X', 
     description: 'Next generation mining technology for extreme performance and unmatched power.', 
-    cost: 2000000, // Matches "2 TON" in image
+    cost: 2000000, 
     boost: 1000, 
     image: '/images/quantum-miner-x.png',
     features: [

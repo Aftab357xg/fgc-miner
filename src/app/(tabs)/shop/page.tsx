@@ -66,15 +66,15 @@ export default function ShopPage() {
           const tonValue = item.cost * FGC_TO_TON_RATE;
           
           return (
-            <Card key={item.id} className="bg-black border-primary/20 overflow-hidden flex flex-col group relative">
+            <Card key={item.id} className="bg-black border-primary/20 overflow-hidden flex flex-col group relative rounded-xl">
               {/* Image Section - Full Width */}
               <div className="relative w-full aspect-[16/10] overflow-hidden">
                 <Image 
                   src={item.image} 
                   alt={item.name} 
                   fill 
+                  priority={item.id === 'cool_v1'}
                   className="object-cover group-hover:scale-105 transition-transform duration-700" 
-                  data-ai-hint="mining hardware"
                 />
                 
                 {/* Visual Gradient Overlays */}
