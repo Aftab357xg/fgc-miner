@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState } from 'react';
@@ -6,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { suggestUpgrade, UpgradeAdvisorOutput } from '@/ai/flows/upgrade-advisor-ai';
 import { useToast } from '@/hooks/use-toast';
+import { SHOP_ITEMS } from '@/lib/constants';
 
 export function AIAdvisor({ currentPower, balance }: { currentPower: number, balance: number }) {
   const [loading, setLoading] = useState(false);
@@ -18,11 +20,13 @@ export function AIAdvisor({ currentPower, balance }: { currentPower: number, bal
       const result = await suggestUpgrade({
         currentMiningOutput: currentPower,
         tonBalance: balance,
-        availableUpgrades: [
-          { id: '1', name: 'Cooling Unit', costTon: 2, miningPowerIncrease: 5, description: 'Increases hash efficiency by 5 H/s' },
-          { id: '2', name: 'GPU Array V2', costTon: 5, miningPowerIncrease: 15, description: 'Massive jump in mining speed' },
-          { id: '3', name: 'Server Rack', costTon: 15, miningPowerIncrease: 50, description: 'Elite tier hardware for serious miners' },
-        ]
+        availableUpgrades: SHOP_ITEMS.map(item => ({
+          id: item.id,
+          name: item.name,
+          costTon: item.cost,
+          miningPowerIncrease: item.boost,
+          description: item.description
+        }))
       });
       setSuggestion(result);
     } catch (error) {

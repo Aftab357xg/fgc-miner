@@ -4,6 +4,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useFirestore, useUser, useDoc } from '@/firebase';
 import { doc, setDoc, updateDoc, serverTimestamp, increment } from 'firebase/firestore';
+import { CLAIM_INTERVAL_MS, INITIAL_POWER } from '@/lib/constants';
 
 export type UserMiningStats = {
   miningPower: number;
@@ -13,9 +14,6 @@ export type UserMiningStats = {
   tonBalance: number;
   lastUpdateAt: number;
 };
-
-const CLAIM_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours
-const INITIAL_POWER = 100;
 
 export function useMining() {
   const { user } = useUser();
@@ -30,13 +28,13 @@ export function useMining() {
   
   const [localStats, setLocalStats] = useState<UserMiningStats | null>(null);
 
-  // Sync remote data to local state and handle offline earnings
   useEffect(() => {
     if (remoteStats && !localStats) {
       const now = Date.now();
       const lastUpdate = remoteStats.lastUpdateAt || now;
       const secondsAway = Math.max(0, (now - lastUpdate) / 1000);
-      const earnedAway = secondsAway * (remoteStats.miningPower / 3600); // 1 Hash/s = 1 Hash/hour / 3600
+      // Reward formula: (Power / 3600) hashes per second
+      const earnedAway = secondsAway * (remoteStats.miningPower / 3600);
 
       setLocalStats({
         ...remoteStats,
@@ -44,7 +42,6 @@ export function useMining() {
         lastUpdateAt: now
       });
     } else if (!remoteStats && !loading && user?.uid && statsRef) {
-      // Initialize new user
       const initial: UserMiningStats = {
         miningPower: INITIAL_POWER,
         totalMined: 0,
@@ -58,18 +55,17 @@ export function useMining() {
     }
   }, [remoteStats, loading, user?.uid, statsRef]);
 
-  // Real-time local ticker
   useEffect(() => {
     if (!localStats) return;
 
     const timer = setInterval(() => {
       setLocalStats(prev => {
         if (!prev) return null;
-        const increment = prev.miningPower / 3600;
+        const reward = prev.miningPower / 3600;
         return {
           ...prev,
-          pendingRewards: prev.pendingRewards + increment,
-          totalMined: prev.totalMined + increment,
+          pendingRewards: prev.pendingRewards + reward,
+          totalMined: prev.totalMined + reward,
           lastUpdateAt: Date.now()
         };
       });
@@ -78,7 +74,6 @@ export function useMining() {
     return () => clearInterval(timer);
   }, [!!localStats]);
 
-  // Periodic persistence (every 30s)
   useEffect(() => {
     if (!localStats || !statsRef) return;
     
@@ -108,7 +103,6 @@ export function useMining() {
         lastUpdateAt: now
       });
       
-      // Also log the claim in a history collection
       const claimId = `${user?.uid}_${now}`;
       const claimRef = doc(firestore!, 'claims', claimId);
       setDoc(claimRef, {

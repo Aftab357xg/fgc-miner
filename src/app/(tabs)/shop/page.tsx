@@ -5,40 +5,11 @@ import { useMining } from "@/hooks/use-mining";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Zap, Server, Cpu, Wind, Coins, Loader2 } from "lucide-react";
+import { Coins, Loader2, Cpu } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
-
-const SHOP_ITEMS = [
-  { 
-    id: 'cool_v1', 
-    name: 'Cooling Unit V1', 
-    description: 'Stabilize your hardware to prevent thermal throttling.', 
-    cost: 0.1, 
-    boost: 25, 
-    icon: Wind, 
-    image: 'https://picsum.photos/seed/shop1/400/300' 
-  },
-  { 
-    id: 'engine_pro', 
-    name: 'Hash Engine PRO', 
-    description: 'A professional grade mining engine for high yield.', 
-    cost: 0.5, 
-    boost: 150, 
-    icon: Cpu, 
-    image: 'https://picsum.photos/seed/shop2/400/300' 
-  },
-  { 
-    id: 'server_rack', 
-    name: 'Forge Server Rack', 
-    description: 'The ultimate mining hardware stack for the forge.', 
-    cost: 2.5, 
-    boost: 1000, 
-    icon: Server, 
-    image: 'https://picsum.photos/seed/shop3/400/300' 
-  },
-];
+import { SHOP_ITEMS } from "@/lib/constants";
 
 export default function ShopPage() {
   const { stats, upgradePower } = useMining();
@@ -81,7 +52,6 @@ export default function ShopPage() {
 
       <div className="space-y-6">
         {SHOP_ITEMS.map((item) => {
-          const Icon = item.icon;
           const isBuying = buyingId === item.id;
           const canAfford = stats.tonBalance >= item.cost;
           
@@ -102,7 +72,7 @@ export default function ShopPage() {
               </div>
               <CardContent className="p-4 space-y-2 flex-1">
                 <div className="flex items-center gap-2 text-primary">
-                  <Icon size={18} />
+                  <Cpu size={18} />
                   <h3 className="font-headline font-bold text-lg uppercase tracking-tight">{item.name}</h3>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">{item.description}</p>
