@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState, useEffect, useCallback } from 'react';
@@ -35,22 +36,18 @@ export default function WalletPage() {
       }
     } catch (err) {
       console.error("Failed to fetch balance:", err);
-      setError("Network error. Could not sync balance.");
-      toast({
-        title: "Sync Error",
-        description: "Could not retrieve balance from the blockchain.",
-        variant: "destructive"
-      });
+      setError("Sync failed. Using cached data.");
     } finally {
       setLoading(false);
     }
-  }, [toast]);
+  }, []);
 
   useEffect(() => {
     if (userAddress) {
       fetchBalance(userAddress);
     } else {
       setBalance("0.0000");
+      setError(null);
     }
   }, [userAddress, fetchBalance]);
 
@@ -65,7 +62,7 @@ export default function WalletPage() {
       console.error("Connection error:", err);
       toast({
         title: "Connection Error",
-        description: "Failed to interact with TON Connect.",
+        description: "Failed to open TON Connect modal.",
         variant: "destructive"
       });
     }
@@ -91,11 +88,11 @@ export default function WalletPage() {
             </div>
             <div className="space-y-2">
               <h3 className="font-headline font-bold text-xl">Connect Your Wallet</h3>
-              <p className="text-sm text-muted-foreground">Link Tonkeeper, MyTonWallet or any TON Connect compatible wallet to manage your assets.</p>
+              <p className="text-sm text-muted-foreground">Link Tonkeeper or MyTonWallet to manage your assets.</p>
             </div>
             <Button 
               onClick={handleConnect} 
-              className="w-full bg-primary text-primary-foreground font-black h-14 uppercase tracking-widest text-lg shadow-[0_4px_20px_rgba(255,215,0,0.3)] transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="w-full bg-primary text-primary-foreground font-black h-14 uppercase tracking-widest text-lg shadow-[0_4px_20px_rgba(255,215,0,0.3)]"
             >
               Connect Wallet
             </Button>
@@ -116,7 +113,7 @@ export default function WalletPage() {
       </header>
 
       <Card className="bg-primary border-none shadow-[0_10px_40px_rgba(255,215,0,0.25)] relative overflow-hidden group">
-        <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 transition-transform">
+        <div className="absolute top-0 right-0 p-8 opacity-10">
           <Wallet size={140} className="text-primary-foreground" />
         </div>
         <CardContent className="p-6 space-y-6 relative z-10">
@@ -131,14 +128,14 @@ export default function WalletPage() {
             <button 
               onClick={() => fetchBalance(userAddress)} 
               disabled={loading}
-              className="bg-primary-foreground/20 p-2 rounded-xl text-primary-foreground hover:bg-primary-foreground/30 transition-all active:rotate-180"
+              className="bg-primary-foreground/20 p-2 rounded-xl text-primary-foreground hover:bg-primary-foreground/30 transition-all"
             >
               <RefreshCw size={20} className={loading ? "animate-spin" : ""} />
             </button>
           </div>
           
           {error && (
-            <div className="flex items-center gap-2 text-[10px] font-bold text-red-900 bg-red-100/50 px-2 py-1 rounded">
+            <div className="flex items-center gap-2 text-[10px] font-bold text-primary-foreground/90 bg-black/10 px-2 py-1 rounded">
               <AlertCircle size={12} />
               {error}
             </div>
@@ -198,17 +195,6 @@ export default function WalletPage() {
           </div>
         </CardContent>
       </Card>
-
-      <div className="p-8 text-center space-y-2">
-        <p className="text-xs text-muted-foreground/60 italic font-medium">
-          Connected via {wallet.provider === 'http' ? 'Web Bridge' : 'Deep Link'}
-        </p>
-        <div className="flex justify-center gap-1">
-          <div className="w-1 h-1 rounded-full bg-primary/20" />
-          <div className="w-1 h-1 rounded-full bg-primary/20" />
-          <div className="w-1 h-1 rounded-full bg-primary/20" />
-        </div>
-      </div>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+
 'use client';
 
 import './globals.css';
@@ -11,11 +12,11 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [manifestUrl, setManifestUrl] = useState('');
+  const [manifestUrl, setManifestUrl] = useState<string>('');
 
   useEffect(() => {
-    // Dynamically set manifest URL based on the current origin.
-    // This is CRITICAL for mobile deep linking to work correctly.
+    // Generate the manifest URL based on the current origin to ensure
+    // deep links work across local, preview, and production environments.
     if (typeof window !== 'undefined') {
       const origin = window.location.origin;
       setManifestUrl(`${origin}/tonconnect-manifest.json`);
