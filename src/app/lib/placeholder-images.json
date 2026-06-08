@@ -5,19 +5,19 @@
       "id": "cooling-unit",
       "description": "Cooling Unit V1",
       "imageUrl": "/images/cooling-unit.png",
-      "imageHint": "mining hardware"
+      "imageHint": "mining hardware cooling"
     },
     {
       "id": "hash-engine",
       "description": "Hash Engine PRO",
       "imageUrl": "/images/hash-engine-pro.png",
-      "imageHint": "mining server"
+      "imageHint": "professional mining server"
     },
     {
       "id": "quantum-miner",
       "description": "Quantum Miner X",
       "imageUrl": "/images/quantum-miner-x.png",
-      "imageHint": "server stack"
+      "imageHint": "futuristic quantum computer"
     }
   ]
 }

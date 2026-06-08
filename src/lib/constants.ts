@@ -15,6 +15,7 @@ export const SHOP_ITEMS = [
     cost: 100000, // 0.1 TON
     dailyReward: 500, 
     image: '/images/cooling-unit.png',
+    boost: 500 / 24, // Internal boost calculation
     features: [
       { title: 'Better Heat Control', desc: 'Maintains optimal temperature' },
       { title: 'Stable Performance', desc: 'Consistent power output' }
@@ -27,6 +28,7 @@ export const SHOP_ITEMS = [
     cost: 500000, // 0.5 TON
     dailyReward: 2500, 
     image: '/images/hash-engine-pro.png',
+    boost: 2500 / 24,
     features: [
       { title: 'High Efficiency', desc: 'Optimized for maximum power efficiency.' },
       { title: 'Advanced Chips', desc: 'Latest generation ASIC technology.' },
@@ -40,6 +42,7 @@ export const SHOP_ITEMS = [
     cost: 2000000, // 2.0 TON
     dailyReward: 10000, 
     image: '/images/quantum-miner-x.png',
+    boost: 10000 / 24,
     features: [
       { title: 'Extreme Hash Power', desc: 'Unleash maximum hash rate with quantum-level efficiency.' },
       { title: 'Next Gen Technology', desc: 'Advanced architecture for the future of mining.' },

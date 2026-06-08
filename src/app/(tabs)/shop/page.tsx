@@ -9,6 +9,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { SHOP_ITEMS, FGC_TO_TON_RATE } from "@/lib/constants";
+import placeholderData from '@/app/lib/placeholder-images.json';
 
 export default function ShopPage() {
   const { stats, upgradePower } = useMining();
@@ -17,7 +18,6 @@ export default function ShopPage() {
 
   const handlePurchase = async (id: string, cost: number, dailyReward: number) => {
     setBuyingId(id);
-    // Convert daily reward to hourly boost for the internal mining power state
     const hourlyBoost = dailyReward / 24;
     try {
       const success = await upgradePower(cost, hourlyBoost);
@@ -38,7 +38,7 @@ export default function ShopPage() {
     }
   };
 
-  const getFeatureIcon = (title: string, index: number) => {
+  const getFeatureIcon = (title: string) => {
     const t = title.toLowerCase();
     if (t.includes('hash') || t.includes('rocket')) return <Rocket size={12} className="text-primary" />;
     if (t.includes('tech') || t.includes('chip')) return <Cpu size={12} className="text-primary" />;
@@ -46,6 +46,17 @@ export default function ShopPage() {
     if (t.includes('ai') || t.includes('brain')) return <Brain size={12} className="text-primary" />;
     if (t.includes('heat') || t.includes('temp')) return <Thermometer size={12} className="text-primary" />;
     return <Zap size={12} className="text-primary" />;
+  };
+
+  // Find image from placeholder data or fallback to item.image
+  const getImagePath = (id: string, fallback: string) => {
+    const match = placeholderData.placeholderImages.find(p => p.id === id || p.id === id.replace('_', '-'));
+    return match ? match.imageUrl : fallback;
+  };
+
+  const getImageHint = (id: string) => {
+    const match = placeholderData.placeholderImages.find(p => p.id === id || p.id === id.replace('_', '-'));
+    return match ? match.imageHint : "mining hardware";
   };
 
   return (
@@ -62,21 +73,24 @@ export default function ShopPage() {
       </header>
 
       <div className="space-y-6">
-        {SHOP_ITEMS.map((item) => {
+        {SHOP_ITEMS.map((item, index) => {
           const isBuying = buyingId === item.id;
           const canAfford = stats.tonBalance >= item.cost;
           const tonValue = item.cost * FGC_TO_TON_RATE;
+          const imagePath = getImagePath(item.id, item.image);
+          const imageHint = getImageHint(item.id);
           
           return (
             <Card key={item.id} className="bg-black border-primary/20 overflow-hidden flex flex-col group relative rounded-xl">
               {/* Image Section - Full Width */}
-              <div className="relative w-full aspect-[16/10] overflow-hidden">
+              <div className="relative w-full aspect-[16/10] overflow-hidden bg-secondary/20">
                 <Image 
-                  src={item.image} 
+                  src={imagePath} 
                   alt={item.name} 
                   fill 
-                  priority={item.id === 'cool_v1'}
+                  priority={index === 0}
                   className="object-cover group-hover:scale-105 transition-transform duration-700" 
+                  data-ai-hint={imageHint}
                 />
                 
                 {/* Visual Gradient Overlays */}
@@ -84,13 +98,13 @@ export default function ShopPage() {
                 <div className="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent" />
                 
                 {/* Daily Reward Badge */}
-                <div className="absolute top-4 right-4 bg-primary text-black font-black uppercase text-[10px] px-3 py-1 rounded-md shadow-[0_0_20px_rgba(255,215,0,0.5)] border border-primary/50 flex flex-col items-center">
+                <div className="absolute top-4 right-4 bg-primary text-black font-black uppercase text-[10px] px-3 py-1 rounded-md shadow-[0_0_20px_rgba(255,215,0,0.5)] border border-primary/50 flex flex-col items-center z-20">
                   <span className="leading-none">Daily Reward</span>
                   <span className="text-sm">+{item.dailyReward.toLocaleString()} FGC</span>
                 </div>
 
                 {/* Content Overlay */}
-                <div className="absolute inset-0 p-6 flex flex-col justify-between">
+                <div className="absolute inset-0 p-6 flex flex-col justify-between z-10">
                   <div className="space-y-3">
                     <div className="flex items-center gap-2">
                       <div className="bg-primary p-1.5 rounded-lg shadow-lg">
@@ -109,7 +123,7 @@ export default function ShopPage() {
                       {item.features?.map((feature, idx) => (
                         <div key={idx} className="flex items-center gap-3">
                           <div className="p-1 rounded-full bg-primary/20 border border-primary/30 flex-shrink-0">
-                            {getFeatureIcon(feature.title, idx)}
+                            {getFeatureIcon(feature.title)}
                           </div>
                           <div className="text-[10px]">
                             <span className="font-bold text-white block uppercase leading-none">{feature.title}</span>
@@ -134,7 +148,7 @@ export default function ShopPage() {
                   ) : (
                     <>
                       <Diamond size={18} className="fill-black" />
-                      UPGRADE FOR {tonValue % 1 === 0 ? tonValue.toFixed(1) : tonValue.toFixed(1)} TON
+                      UPGRADE FOR {tonValue.toLocaleString(undefined, { minimumFractionDigits: 1 })} TON
                     </>
                   )}
                 </Button>
