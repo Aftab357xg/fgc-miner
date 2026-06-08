@@ -2,14 +2,13 @@
 "use client"
 
 import { useMining } from "@/hooks/use-mining";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Coins, Loader2, Cpu } from "lucide-react";
+import { Coins, Loader2, Cpu, Thermometer, Zap, Diamond } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
-import { SHOP_ITEMS } from "@/lib/constants";
+import { SHOP_ITEMS, FGC_TO_TON_RATE } from "@/lib/constants";
 
 export default function ShopPage() {
   const { stats, upgradePower } = useMining();
@@ -38,15 +37,15 @@ export default function ShopPage() {
   };
 
   return (
-    <div className="p-4 space-y-6 max-w-md mx-auto">
-      <header className="flex justify-between items-start">
-        <div className="space-y-1">
-          <h1 className="text-3xl font-headline font-bold text-primary uppercase tracking-tighter">Marketplace</h1>
-          <p className="text-sm text-muted-foreground">Premium upgrades for your mining forge.</p>
+    <div className="p-4 space-y-6 max-w-md mx-auto pb-24">
+      <header className="flex justify-between items-center">
+        <div className="space-y-0.5">
+          <h1 className="text-2xl font-headline font-bold text-primary uppercase tracking-tighter">Marketplace</h1>
+          <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest">Premium Hardware</p>
         </div>
         <div className="bg-primary/10 border border-primary/20 px-3 py-1 rounded-full flex items-center gap-2">
           <Coins size={14} className="text-primary" />
-          <span className="font-headline font-bold text-sm">{Math.floor(stats.tonBalance)} FGC</span>
+          <span className="font-headline font-bold text-sm">{Math.floor(stats.tonBalance).toLocaleString()} FGC</span>
         </div>
       </header>
 
@@ -54,38 +53,79 @@ export default function ShopPage() {
         {SHOP_ITEMS.map((item) => {
           const isBuying = buyingId === item.id;
           const canAfford = stats.tonBalance >= item.cost;
+          const tonValue = item.cost * FGC_TO_TON_RATE;
           
           return (
-            <Card key={item.id} className="bg-secondary/30 border-primary/10 overflow-hidden flex flex-col group">
-              <div className="relative h-40 overflow-hidden">
+            <Card key={item.id} className="bg-black border-primary/20 overflow-hidden flex flex-col group relative">
+              {/* Image Section - Full Width */}
+              <div className="relative w-full aspect-[16/10] overflow-hidden">
                 <Image 
                   src={item.image} 
                   alt={item.name} 
                   fill 
-                  className="object-cover group-hover:scale-110 transition-transform duration-500" 
+                  className="object-cover group-hover:scale-105 transition-transform duration-700" 
                   data-ai-hint="mining server"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
-                <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground font-black uppercase">
-                  +{item.boost} H/s
-                </Badge>
-              </div>
-              <CardContent className="p-4 space-y-2 flex-1">
-                <div className="flex items-center gap-2 text-primary">
-                  <Cpu size={18} />
-                  <h3 className="font-headline font-bold text-lg uppercase tracking-tight">{item.name}</h3>
+                
+                {/* Visual Gradient Overlays */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-90" />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent" />
+                
+                {/* Performance Badge */}
+                <div className="absolute top-4 right-4 bg-primary text-black font-black uppercase text-[10px] px-3 py-1 rounded-md shadow-[0_0_20px_rgba(255,215,0,0.3)] border border-primary/50">
+                  +{item.boost} H/S
                 </div>
-                <p className="text-xs text-muted-foreground leading-relaxed">{item.description}</p>
-              </CardContent>
-              <CardFooter className="p-4 pt-0">
+
+                {/* Content Overlay */}
+                <div className="absolute inset-0 p-6 flex flex-col justify-between">
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-2">
+                      <div className="bg-primary p-1.5 rounded-lg shadow-lg">
+                        <Cpu size={16} className="text-black" />
+                      </div>
+                      <h3 className="font-headline font-black text-2xl text-primary uppercase tracking-tighter leading-none drop-shadow-lg">
+                        {item.name}
+                      </h3>
+                    </div>
+                    
+                    <p className="text-sm text-foreground/90 font-medium leading-tight max-w-[85%] drop-shadow-md">
+                      {item.description}
+                    </p>
+
+                    <div className="space-y-2 pt-1">
+                      {item.features?.map((feature, idx) => (
+                        <div key={idx} className="flex items-center gap-3">
+                          <div className="p-1 rounded-full bg-primary/20 border border-primary/30">
+                            {idx === 0 ? <Thermometer size={10} className="text-primary" /> : <Zap size={10} className="text-primary" />}
+                          </div>
+                          <div className="text-[10px]">
+                            <span className="font-bold text-white block uppercase leading-none">{feature.title}</span>
+                            <span className="text-muted-foreground leading-none">{feature.desc}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Purchase Button - Full Width Strip at bottom */}
+              <CardContent className="p-0">
                 <Button 
                   onClick={() => handlePurchase(item.id, item.cost, item.boost)}
                   disabled={isBuying || !canAfford}
-                  className="w-full bg-primary text-primary-foreground font-black uppercase tracking-widest h-12 shadow-[0_4px_15px_rgba(255,215,0,0.2)]"
+                  className="w-full bg-primary hover:bg-primary/90 text-black font-black uppercase tracking-widest h-14 rounded-none gap-3 shadow-[0_-10px_30px_rgba(255,215,0,0.1)] transition-all"
                 >
-                  {isBuying ? <Loader2 className="animate-spin" /> : `Upgrade for ${item.cost} FGC`}
+                  {isBuying ? (
+                    <Loader2 className="animate-spin" />
+                  ) : (
+                    <>
+                      <Diamond size={18} className="fill-black" />
+                      UPGRADE FOR {tonValue.toFixed(1)} TON
+                    </>
+                  )}
                 </Button>
-              </CardFooter>
+              </CardContent>
             </Card>
           );
         })}

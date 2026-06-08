@@ -13,10 +13,14 @@ export const SHOP_ITEMS = [
   { 
     id: 'cool_v1', 
     name: 'Cooling Unit V1', 
-    description: 'Advanced heat control system that maintains optimal temperature for stable performance.', 
+    description: 'Stabilize your hardware to prevent thermal throttling and keep your mining stable.', 
     cost: 100000, 
     boost: 25, 
-    image: '/images/cooling-unit.png' 
+    image: '/images/cooling-unit.png',
+    features: [
+      { title: 'Better Heat Control', desc: 'Maintains optimal temperature' },
+      { title: 'Stable Performance', desc: 'Consistent power output' }
+    ]
   },
   { 
     id: 'engine_pro', 
@@ -24,7 +28,11 @@ export const SHOP_ITEMS = [
     description: 'A professional grade mining engine designed for high-yield hash generation.', 
     cost: 500000, 
     boost: 150, 
-    image: '/images/hash-engine-pro.png' 
+    image: '/images/hash-engine-pro.png',
+    features: [
+      { title: 'Hyper-Threading', desc: 'Parallel hash generation' },
+      { title: 'Eco Mode', desc: 'Reduced energy overhead' }
+    ]
   },
   { 
     id: 'quantum_x', 
@@ -32,6 +40,10 @@ export const SHOP_ITEMS = [
     description: 'Ultimate quantum-powered hardware stack for the most elite mining forges.', 
     cost: 2500000, 
     boost: 1000, 
-    image: '/images/quantum-miner-x.png' 
+    image: '/images/quantum-miner-x.png',
+    features: [
+      { title: 'Quantum Flux', desc: 'Instantaneous processing' },
+      { title: 'Elite Status', desc: 'Priority block verification' }
+    ]
   },
 ];
