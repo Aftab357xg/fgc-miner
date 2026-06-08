@@ -25,13 +25,14 @@ export const SHOP_ITEMS = [
   { 
     id: 'engine_pro', 
     name: 'Hash Engine PRO', 
-    description: 'A professional grade mining engine designed for high-yield hash generation.', 
+    description: 'A professional grade mining engine for high yield and maximum performance.', 
     cost: 500000, 
     boost: 150, 
     image: '/images/hash-engine-pro.png',
     features: [
-      { title: 'Hyper-Threading', desc: 'Parallel hash generation' },
-      { title: 'Eco Mode', desc: 'Reduced energy overhead' }
+      { title: 'High Efficiency', desc: 'Optimized for maximum power efficiency.' },
+      { title: 'Advanced Chips', desc: 'Latest generation ASIC technology.' },
+      { title: 'Maximum Output', desc: 'Higher hash rate for better mining yield.' }
     ]
   },
   { 
