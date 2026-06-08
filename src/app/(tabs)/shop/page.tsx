@@ -15,14 +15,16 @@ export default function ShopPage() {
   const { toast } = useToast();
   const [buyingId, setBuyingId] = useState<string | null>(null);
 
-  const handlePurchase = async (id: string, cost: number, boost: number) => {
+  const handlePurchase = async (id: string, cost: number, dailyReward: number) => {
     setBuyingId(id);
+    // Convert daily reward to hourly boost for the internal mining power state
+    const hourlyBoost = dailyReward / 24;
     try {
-      const success = await upgradePower(cost, boost);
+      const success = await upgradePower(cost, hourlyBoost);
       if (success) {
         toast({
           title: "Upgrade Successful!",
-          description: `Power increased by ${boost} H/s.`,
+          description: `Daily rewards increased by ${dailyReward} FGC.`,
         });
       } else {
         toast({
@@ -81,9 +83,10 @@ export default function ShopPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-90" />
                 <div className="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent" />
                 
-                {/* Performance Badge */}
-                <div className="absolute top-4 right-4 bg-primary text-black font-black uppercase text-[10px] px-3 py-1 rounded-md shadow-[0_0_20px_rgba(255,215,0,0.5)] border border-primary/50">
-                  +{item.boost} H/S
+                {/* Daily Reward Badge */}
+                <div className="absolute top-4 right-4 bg-primary text-black font-black uppercase text-[10px] px-3 py-1 rounded-md shadow-[0_0_20px_rgba(255,215,0,0.5)] border border-primary/50 flex flex-col items-center">
+                  <span className="leading-none">Daily Reward</span>
+                  <span className="text-sm">+{item.dailyReward.toLocaleString()} FGC</span>
                 </div>
 
                 {/* Content Overlay */}
@@ -119,10 +122,10 @@ export default function ShopPage() {
                 </div>
               </div>
 
-              {/* Purchase Button - Full Width Strip at bottom */}
+              {/* Purchase Button */}
               <CardContent className="p-0">
                 <Button 
-                  onClick={() => handlePurchase(item.id, item.cost, item.boost)}
+                  onClick={() => handlePurchase(item.id, item.cost, item.dailyReward)}
                   disabled={isBuying || !canAfford}
                   className="w-full bg-primary hover:bg-primary/90 text-black font-black uppercase tracking-widest h-14 rounded-none gap-3 shadow-[0_-10px_30px_rgba(255,215,0,0.2)] transition-all"
                 >
@@ -131,7 +134,7 @@ export default function ShopPage() {
                   ) : (
                     <>
                       <Diamond size={18} className="fill-black" />
-                      UPGRADE FOR {tonValue % 1 === 0 ? tonValue.toFixed(0) : tonValue.toFixed(1)} TON
+                      UPGRADE FOR {tonValue % 1 === 0 ? tonValue.toFixed(1) : tonValue.toFixed(1)} TON
                     </>
                   )}
                 </Button>

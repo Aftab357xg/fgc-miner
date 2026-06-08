@@ -1,10 +1,8 @@
 
 export const CLAIM_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours
-export const INITIAL_POWER = 100;
+export const INITIAL_POWER = 12.5; // Starts at 300 FGC per day
 
 // Conversion: 1,000,000 FGC = 1 TON
-// 10,000 FGC = 0.01 TON
-// 100,000 FGC = 0.1 TON
 export const FGC_TO_TON_RATE = 0.000001; 
 export const MIN_WITHDRAWAL_FGC = 10000;
 export const DAILY_WITHDRAWAL_LIMIT_TON = 5;
@@ -14,8 +12,8 @@ export const SHOP_ITEMS = [
     id: 'cool_v1', 
     name: 'Cooling Unit V1', 
     description: 'Stabilize your hardware to prevent thermal throttling and keep your mining stable.', 
-    cost: 100000, 
-    boost: 25, 
+    cost: 100000, // 0.1 TON
+    dailyReward: 500, 
     image: '/images/cooling-unit.png',
     features: [
       { title: 'Better Heat Control', desc: 'Maintains optimal temperature' },
@@ -26,8 +24,8 @@ export const SHOP_ITEMS = [
     id: 'engine_pro', 
     name: 'Hash Engine PRO', 
     description: 'A professional grade mining engine for high yield and maximum performance.', 
-    cost: 500000, 
-    boost: 150, 
+    cost: 500000, // 0.5 TON
+    dailyReward: 2500, 
     image: '/images/hash-engine-pro.png',
     features: [
       { title: 'High Efficiency', desc: 'Optimized for maximum power efficiency.' },
@@ -39,8 +37,8 @@ export const SHOP_ITEMS = [
     id: 'quantum_x', 
     name: 'Quantum Miner X', 
     description: 'Next generation mining technology for extreme performance and unmatched power.', 
-    cost: 2000000, 
-    boost: 1000, 
+    cost: 2000000, // 2.0 TON
+    dailyReward: 10000, 
     image: '/images/quantum-miner-x.png',
     features: [
       { title: 'Extreme Hash Power', desc: 'Unleash maximum hash rate with quantum-level efficiency.' },

@@ -5,7 +5,7 @@ import { useMining } from '@/hooks/use-mining';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { Zap, Coins, Clock, Loader2 } from 'lucide-react';
+import { Zap, Coins, Clock, Loader2, ArrowUpRight } from 'lucide-react';
 import { AIAdvisor } from '@/components/home/AIAdvisor';
 import { useEffect, useState } from 'react';
 import { useUser } from '@/firebase';
@@ -48,6 +48,9 @@ export default function HomePage() {
     );
   }
 
+  // Calculate daily output for display
+  const dailyOutput = Math.floor(stats.miningPower * 24);
+
   return (
     <div className="p-4 space-y-6 max-w-md mx-auto">
       {/* User Header */}
@@ -58,7 +61,7 @@ export default function HomePage() {
         </div>
         <div className="bg-primary/10 border border-primary/20 px-3 py-1 rounded-full flex items-center gap-2">
           <Coins size={14} className="text-primary" />
-          <span className="font-headline font-bold text-sm">{Math.floor(stats.tonBalance)} FGC</span>
+          <span className="font-headline font-bold text-sm">{Math.floor(stats.tonBalance).toLocaleString()} FGC</span>
         </div>
       </div>
 
@@ -70,12 +73,12 @@ export default function HomePage() {
         <div className="text-center z-10 space-y-2">
           <div className="flex items-center justify-center gap-2 text-muted-foreground uppercase text-[10px] tracking-widest font-bold">
             <Zap size={12} className="text-primary fill-primary" />
-            Active Power
+            Current Yield
           </div>
           <div className="text-6xl font-headline font-black text-primary drop-shadow-[0_0_15px_rgba(255,215,0,0.5)]">
-            {stats.miningPower.toFixed(0)}
+            {dailyOutput}
           </div>
-          <div className="text-xs text-muted-foreground uppercase font-bold tracking-widest">H/s Generation</div>
+          <div className="text-xs text-muted-foreground uppercase font-bold tracking-widest">FGC / Day</div>
         </div>
       </div>
 
@@ -84,13 +87,13 @@ export default function HomePage() {
         <CardContent className="p-4 space-y-4">
           <div className="flex justify-between items-end">
             <div className="space-y-1">
-              <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Pending Rewards</span>
+              <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Accumulated Rewards</span>
               <div className="text-xl font-headline font-bold text-foreground">
                 {stats.pendingRewards.toFixed(2)} <span className="text-xs text-primary font-normal">FGC</span>
               </div>
             </div>
             <div className="text-right space-y-1">
-              <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Claim In</span>
+              <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Claim Available In</span>
               <div className="text-sm font-headline font-medium text-primary flex items-center gap-1">
                 <Clock size={14} />
                 {timeLeft}
@@ -115,7 +118,7 @@ export default function HomePage() {
         <Card className="bg-secondary/20 border-primary/5">
           <CardContent className="p-4">
             <div className="text-[10px] text-muted-foreground uppercase font-bold mb-1">Total Mined</div>
-            <div className="font-headline font-bold text-lg">{Math.floor(stats.totalMined)}</div>
+            <div className="font-headline font-bold text-lg">{Math.floor(stats.totalMined).toLocaleString()}</div>
           </CardContent>
         </Card>
         <Card className="bg-secondary/20 border-primary/5">
